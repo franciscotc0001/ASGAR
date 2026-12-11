@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'aplicacionferri/css/login.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+</head>
+
+<body>
+    <form method="POST" action="">
+        {% csrf_token %}
+        <img src="{% static 'aplicacionferri/css/img/icono_asgar.png'%}" alt="logo_ferretero">
+        <div class="separador_uno">
+            <span class="raya_uno"></span>
+        </div>
+        <h3>Inicia sesión para acceder al sistema</h3>
+        <div class="ingreso_usuario">
+            <i class="fa-solid fa-user icono_usuario"></i>
+            <input type="text" id="usuario" name="usuario" placeholder="Usuario" required>
+        </div>
+        <div class="ingreso_clave">
+            <i class="fa-solid fa-lock icono_clave"></i>
+            <input type="password" id="clave" name="clave" placeholder="Contraseña" required>
+        </div>
+        <div class="recuperacion">
+            <input type="checkbox" id="recordarme" name="recordarme"><label>Recordarme</label>
+            <a href="#">¿Olvidaste tu contraseña?</a>
+        </div>
+        <button type="submit"><i class="fa-solid fa-right-to-bracket"></i>Iniciar Sesión</button>
+        <div class="separador_version">
+            <span class="raya_version"></span>
+        </div>
+        <div class="pie_formulario">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <div class="subtitulo_form">
+                <span class="form_uno">ASGAR ERP</span>
+                <span>Gestiona, Organiza, Crece</span>
+            </div>
+        </div>
+    </form>
+
+</body>
+
+</html>

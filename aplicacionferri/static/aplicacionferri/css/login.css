@@ -1,0 +1,483 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    padding: 0;
+    box-sizing: border-box;
+    background-image: url('./img/asgar_dos.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    margin: 0;
+}
+
+form {
+    background: linear-gradient(135deg, #FFFFFF, #EAF2FC, #DCE8F7);
+    width: 475px;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    top: 100px;
+    left: 900px;
+    border-radius: 12px;
+}
+
+img {
+    width: 170px;
+    height: 170px;
+    object-fit: contain;
+    display: flex;
+    position: relative;
+    top: 10px;
+    left: 150px;
+}
+
+/*raya separadora superior*/
+.separador_uno {
+    display: flex;
+    margin-top: 10px;
+    height: 50px;
+}
+
+.raya_uno {
+    display: flex;
+    align-items: center;
+    margin-left: 25px;
+    margin-top: -80px;
+}
+
+.raya_uno::before,
+.raya_uno::after {
+    content: '';
+    border-top: 2px solid #BBC7DD;
+    width: 210px;
+    display: block;
+}
+
+/*titulo con rayas a los lados*/
+form h3 {
+    display: flex;
+    align-items: center;
+    margin-left: 10px;
+    margin-top: -50px;
+    font-weight: 200;
+}
+
+/*estilo de rayas laterales  */
+h3::before,
+h3::after {
+    content: '';
+    width: 70px;
+    border-top: 2px solid #BCC3D5;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+/*inputs con iconos */
+.ingreso_usuario {
+    width: 420px;
+    margin-left: 20px;
+    display: inline-block;
+    position: relative;
+}
+
+.ingreso_usuario input {
+    width: 430px;
+    height: 50px;
+    border-radius: 12px;
+    margin-left: 0px;
+    border: 2px solid #CDD4E2;
+    font-size: 20px;
+    font-weight: 300;
+    padding-left: 70px;
+    box-sizing: border-box;
+}
+
+.ingreso_usuario .icono_usuario {
+    position: absolute;
+    color: #043370;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    font-size: 25px;
+}
+
+.ingreso_usuario .icono_usuario::after {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: -5px;
+    height: 35px;
+    border-right: 1px solid #CDD4E2;
+    padding-left: 15px;
+}
+
+/*input para clave */
+.ingreso_clave {
+    width: 430px;
+    margin-left: 20px;
+    margin-top: 10px;
+    display: inline-block;
+    position: relative;
+}
+
+.ingreso_clave input {
+    width: 430px;
+    height: 50px;
+    border-radius: 12px;
+    margin-left: 0px;
+    border: 2px solid #CDD4E2;
+    font-size: 20px;
+    font-weight: 300;
+    padding-left: 70px;
+    box-sizing: border-box;
+}
+
+.ingreso_clave .icono_clave {
+    color: #043370;
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    font-size: 25px;
+}
+
+.ingreso_clave .icono_clave::after {
+    position: absolute;
+    content: '';
+    left: 30px;
+    top: -5px;
+    height: 35px;
+    border-right: 1px solid #CDD4E2;
+    padding-left: 15px;
+}
+
+/*cuadro de clave y recordarme */
+.recuperacion {
+    display: flex;
+    margin-top: 12px;
+}
+
+.recuperacion input {
+    width: 20px;
+    height: 20px;
+    margin-left: 25px;
+    border-radius: 12px;
+    border: 2px solid #0e4aa3;
+}
+
+.recuperacion label {
+    font-size: 18px;
+    margin-top: 3px;
+    margin-left: 12px;
+    color: #11224B;
+}
+
+.recuperacion a {
+    font-size: 18px;
+    text-decoration: none;
+    color: #0e4aa3;
+    margin-left: 120px;
+    font-weight: 500;
+    margin-top: 3px;
+}
+
+.recuperacion a:hover {
+    color: #54709a;
+}
+
+/*boton de ingreso */
+button {
+    width: 430px;
+    height: 50px;
+    margin-left: 20px;
+    margin-top: 12px;
+    border-radius: 12px;
+    background-color: #013273;
+    color: #ffffff;
+    font-size: 20px;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #134c96;
+}
+
+button i {
+    margin-right: 10px;
+}
+
+/*raya separadora*/
+.separador_version {
+    display: flex;
+    margin-top: 25px;
+}
+
+.raya_version {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    margin-left: 25px;
+}
+
+.raya_version::before,
+.raya_version::after {
+    content: '';
+    display: block;
+    border-top: 2px solid #BBC7DD;
+    width: 210px;
+}
+
+/*pie de formulario */
+.pie_formulario {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 360px;
+    height: 55px;
+    margin-left: 70px;
+    position: relative;
+}
+
+.pie_formulario i {
+    width: 100px;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    font-size: 35px;
+    color: #FC8003;
+    position: relative;
+    padding-right: 10px;
+}
+
+.pie_formulario i::after {
+    content: '';
+    border-right: 1px solid #CDD4E2;
+    position: absolute;
+    right: 0;
+    top: 5px;
+    height: 45px;
+}
+
+.subtitulo_form {
+    display: flex;
+    flex-direction: column;
+    color: #575759;
+    margin-left: -60px;
+    margin-top: 8px;
+}
+
+.subtitulo_form .form_uno {
+    color: #043370;
+    font-weight: 600;
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ==========================================================================
+   ADAPTACIÓN RESPONSIVE (LAPTOPS, TABLETS Y CELULARES)
+   ========================================================================== */
+
+/* 1. Laptops y pantallas medianas (hasta 1440px) */
+/* Evita que left: 900px empuje el formulario fuera de la pantalla */
+@media (max-width: 1440px) {
+    body {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 20px 5%;
+        overflow-y: auto;
+    }
+
+    form {
+        left: 0;
+        top: 0;
+        margin: auto 0;
+    }
+}
+
+/* 2. Tablets y pantallas intermedias (hasta 1024px) */
+/* Centra el formulario en la pantalla */
+@media (max-width: 1024px) {
+    body {
+        justify-content: center;
+        background-position: center;
+    }
+
+    form {
+        max-width: 475px;
+        width: 100%;
+    }
+}
+
+/* 3. Celulares y pantallas pequeñas (hasta 768px) */
+/* Ajusta anchos fijos, márgenes negativos y posiciones absolutas */
+@media (max-width: 768px) {
+    body {
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 15px;
+        height: auto;
+        align-items: center;
+        justify-content: center;
+    }
+
+    form {
+        width: 100%;
+        max-width: 450px;
+        height: auto;
+        min-height: auto;
+        padding: 20px 18px 25px;
+        box-sizing: border-box;
+        left: 0;
+        top: 0;
+    }
+
+    img {
+        width: 135px;
+        height: 135px;
+        left: 0;
+        top: 0;
+        margin: 0 auto 10px;
+    }
+
+    /* Separadores y título h3 */
+    .separador_uno,
+    .separador_version {
+        width: 100%;
+        height: auto;
+        margin-top: 10px;
+    }
+
+    .raya_uno,
+    .raya_version {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 0;
+        margin-bottom: 10px;
+    }
+
+    .raya_uno::before,
+    .raya_uno::after,
+    .raya_version::before,
+    .raya_version::after {
+        width: 50%;
+    }
+
+    form h3 {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 5px;
+        margin-bottom: 12px;
+        justify-content: center;
+        font-size: 18px;
+        box-sizing: border-box;
+    }
+
+    h3::before,
+    h3::after {
+        width: 40px;
+        flex-shrink: 0;
+    }
+
+    /* Inputs de usuario y clave al 100% */
+    .ingreso_usuario,
+    .ingreso_clave {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 10px;
+        display: block;
+    }
+
+    .ingreso_usuario input,
+    .ingreso_clave input {
+        width: 100%;
+        height: 48px;
+        font-size: 16px;
+        padding-left: 60px;
+        box-sizing: border-box;
+    }
+
+    .ingreso_usuario .icono_usuario,
+    .ingreso_clave .icono_clave {
+        font-size: 22px;
+        left: 14px;
+    }
+
+    .ingreso_usuario .icono_usuario::after,
+    .ingreso_clave .icono_clave::after {
+        left: 26px;
+        height: 30px;
+    }
+
+    /* Fila de recordarme y recuperar clave */
+    .recuperacion {
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+    }
+
+    .recuperacion input {
+        margin-left: 0;
+        flex-shrink: 0;
+    }
+
+    .recuperacion label {
+        font-size: 15px;
+        margin-top: 0;
+        margin-left: 6px;
+        margin-right: auto;
+    }
+
+    .recuperacion a {
+        font-size: 15px;
+        margin-left: 0;
+        margin-top: 0;
+    }
+
+    /* Botón principal */
+    button {
+        width: 100%;
+        height: 48px;
+        margin-left: 0;
+        margin-top: 16px;
+        font-size: 18px;
+        box-sizing: border-box;
+    }
+
+    /* Pie de formulario */
+    .pie_formulario {
+        width: 100%;
+        height: auto;
+        margin-left: 0;
+        margin-top: 10px;
+        grid-template-columns: 65px 1fr;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .pie_formulario i {
+        width: 100%;
+        justify-content: center;
+        font-size: 30px;
+        padding-right: 0;
+    }
+
+    .pie_formulario i::after {
+        right: -6px;
+        top: 0;
+        height: 100%;
+    }
+
+    .subtitulo_form {
+        margin-left: 0;
+        margin-top: 0;
+    }
+
+    .subtitulo_form .form_uno {
+        font-size: 17px;
+    }
+}

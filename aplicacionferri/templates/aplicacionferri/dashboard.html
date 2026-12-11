@@ -1,0 +1,187 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'aplicacionferri/css/dashboard.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+
+<body>
+    <nav class="cabecera">
+        <div class="banner">
+            <img src="{% static 'aplicacionferri/css/img/icono_asgar.png' %}" alt="logo_ferreteria">
+            <div class="titulo">
+                <h1>ASGAR</h1>
+                <p>Todo en herramientas y construcción</p>
+            </div>
+            <div class="roles">
+                <div class="usuario">
+                    <i class="fa-solid fa-circle-user icono_usuario"></i>
+                </div>
+                <h1 class="titulo_rol">Saul Toaza</h1>
+                <p class="rol_asignado">Administrador</p>
+                <button type="button"><i class="fa-solid fa-chevron-down"></i></button>
+            </div>
+        </div>
+    </nav>
+    <!--barra lateral parte izquierda-->
+    <aside class="menu_lateral">
+        <nav class="submenu_lateral">
+            <a href="#" class="submenu_activo"><i class="fa-solid fa-house"></i>Inicio</a>
+            <a href="#" class="submenu"><i class="fa-solid fa-box-open"></i>Inventario</a>
+            <a href="#" class="submenu"><i class="fa-regular fa-file-lines"></i>Ventas / Facturas</a>
+            <a href="#" class="submenu"><i class="fa-solid fa-truck"></i>Proveedores</a>
+            <a href="#" class="submenu"><i class="fa-solid fa-user-group"></i>Clientes</a>
+            <a href="#" class="submenu"><i class="fa-solid fa-cart-shopping"></i>Compras / Pedidos</a>
+            <a href="#" class="submenu"><i class="fa-solid fa-chart-column"></i>Reportes</a>
+            <a href="#" class="submenu"><i class="fa-solid fa-gear"></i>Configuración</a>
+        </nav>
+        <div class="version">
+            <img src="{% static 'aplicacionferri/css/img/icono_asgar.png' %}" alt="logo_version">
+            <div class="datos_version">
+                <h1 class="titulo_version">Ferreteria El Tornillo</h1>
+                <p class="info_version">Sistema de gestión</p>
+                <p class="numero_version">v1.0</p>
+            </div>
+        </div>
+    </aside>
+    <div class="bienvenida">
+        <h1>¡Hola, Saúl!</h1>
+        <br>
+        <p>Bienvenido al sistema de gestión de tu ferreteria</p>
+        <br>
+        <p class="fecha_bienvenida"><i class="fa-regular fa-calendar-days calendario"></i>Hoy es 26 de Noviembre de 2026
+        </p>
+    </div>
+    <div class="productos">
+        <i class="fa-solid fa-boxes-stacked icono_producto"></i>
+        <div class="informacion_producto">
+            <h1>Total Productos / Inventario</h1>
+            <h3>1,250</h3>
+            <p><i class="fa-solid fa-arrow-up flecha_arriba"></i>12 este mes</p>
+        </div>
+    </div>
+    <div class="proveedores_activos">
+        <i class="fa-solid fa-truck icono_proveedor"></i>
+        <div class="informacion_proveedores">
+            <h1>Proveedores Activos</h1>
+            <h3>35</h3>
+            <p><i class="fa-solid fa-arrow-up flecha_arriba"></i>2 este mes</p>
+        </div>
+    </div>
+    <div class="ventas_hoy">
+        <i class="fa-solid fa-coins icono_venta"></i>
+        <div class="informacion_ventas">
+            <h1>Ventas de Hoy</h1>
+            <h3>45</h3>
+            <p><i class="fa-solid fa-arrow-up flecha_arriba"></i>5 más que ayer</p>
+        </div>
+    </div>
+    <div class="ingreso_mensual">
+        <i class="fa-solid fa-dollar-sign icono_mensual"></i>
+        <div class="informacion_mensual">
+            <h1>Ingresos Mensuales</h1>
+            <h3>$12,400</h3>
+            <p><i class="fa-solid fa-arrow-up flecha_arriba"></i>+8% este mes</p>
+        </div>
+    </div>
+    <div class="grafico_linea">
+        <h2>Ventas Mensuales</h2>
+        <div class="area_grafico">
+            <canvas id="grafico_ventas">
+
+            </canvas>
+        </div>
+    </div>
+    <div class="tabla">
+        <div class="cabecera_tabla">
+            <h1><i class="fa-solid fa-user-group icono_tabla"></i>Últimos Productos Registros</h1><a href="#">Ver
+                todos</a>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Descripcion</th>
+                    <th>Stock</th>
+                    <th>Precio</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>001</td>
+                    <td>Martillo de uña 16oz</td>
+                    <td>45 unidades</td>
+                    <td>$8.50</td>
+                </tr>
+                <tr>
+                    <td>002</td>
+                    <td>Taladro de pedestal</td>
+                    <td>120 unidades</td>
+                    <td>$250.00</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="acciones_rapidas">
+        <h1>Acciones Rápidas</h1>
+        <a href="#" class="accion_venta">
+            <i class="fa-solid fa-cart-plus"></i>
+            <h1>Nueva Venta</h1>
+        </a>
+        <a href="#" class="accion_proveedor">
+            <i class="fa-solid fa-truck-medical"></i>
+            <h1>Agregar Proveedor</h1>
+        </a>
+        <a href="#" class="accion_reporte">
+            <i class="fa-solid fa-file-pdf"></i>
+            <h1>Generar Reporte</h1>
+        </a>
+        <a href="#" class="accion_registro_producto">
+            <i class="fa-solid fa-box"></i>
+            <h1>Registrar Producto</h1>
+        </a>
+        <a href="#" class="accion_ver_factura">
+            <i class="fa-solid fa-file-invoice"></i>
+            <h1>Ver Facturas</h1>
+        </a>
+        <a href="#" class="accion_stock">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            <h1>Gestionar Stock</h1>
+        </a>
+    </div>
+    <div class="banner_constructor">
+        <!--aqui esta una imagen de fondo para un banner-->
+    </div>
+    <div class="calendario_entrega">
+        <h1><i class="fa-regular fa-calendar-days"></i>Calendario de Entregas / Pedidos</h1>
+        <input type="text" id="mostrar_calendario" style="display: none;">
+    </div>
+    <div class="proximos_pedidos">
+        <h1><i class="fa-solid fa-calendar"></i>Próximos Pedidos</h1><a href="#">Ver todos</a>
+        <ul>
+            <li>
+                <span>10:30</span>
+                <span>12:30</span>
+            </li>
+            <li>
+                <span>Pedido de Cementos</span>
+                <span>Entrega de herrajes</span>
+            </li>
+        </ul>
+    </div>
+    <!--script para grafico de linea-->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"></script>
+    <script src="{% static 'aplicacionferri/css/js/grafico.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/es.js"></script>
+    <script src="{% static 'aplicacionferri/css/js/calendario.js' %}"></script>
+</body>
+
+</html>
