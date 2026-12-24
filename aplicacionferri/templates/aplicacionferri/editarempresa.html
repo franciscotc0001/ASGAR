@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'aplicacionferri/css/registroempresa.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+
+<body>
+    <div class="contenedor_registro">
+        <form method="POST" action="">
+            {% csrf_token %}
+            <div class="contenedor_cabecera">
+                <span class="material-symbols-outlined">Apartment</span>
+                <div class="titulos">
+                    <h1>Edición de Empresa</h1>
+                    <span>Edita la información de tu empresa y la de tu cuenta de administrador</span>
+                </div>
+                <div class="barra_horizontal">
+                    <span class="separador"></span>
+                </div>
+            </div>
+            <div class="contenedor_empresa">
+                <label for="informacion"><span class="material-symbols-outlined dominio">domain</span>Información de la
+                    Empresa</label>
+                <div class="campos_empresa">
+                    <!--campo del nombre de la empresa-->
+                    <div class="division">
+                        <label for="nombre_empresa"><span
+                                class="material-symbols-outlined icono_ubicacion">location_city</span>Nombre de la
+                            Empresa <span class="asterisco">*</span></label>
+                        <input type="text" id="nombre_empresa" name="empresa" placeholder="Ej. Soyuz S.A" value="{{editar_empresa.empresa}}" required>
+                    </div>
+                    <!--campo de correo-->
+                    <div class="division">
+                        <label for="correo_empresa"><i class="fa-solid fa-envelope"></i>Correo Empresarial<span
+                                class="asterisco">*</span></label>
+                        <input type="email" id="correo_empresa" name="correo" placeholder="ejemplo@gmail.com" value="{{editar_empresa.correo}}" required>
+                    </div>
+                    <!--campo de ruc-->
+                    <div class="division">
+                        <label for="ruc_empresa"><i class="fa-solid fa-id-card"></i>RUC<span
+                                class="asterisco">*</span></label>
+                        <input type="text" id="ruc_empresa" name="ruc" placeholder="Ingrese el Ruc" value="{{editar_empresa.ruc}}" required>
+                    </div>
+                    <div class="division">
+                        <label for="telefono_empresa"><i class="fa-solid fa-phone"></i>Teléfono<span
+                                class="asterisco">*</span></label>
+                        <input type="tel" id="telefono_empresa" name="telefono" placeholder="0994567892"  value="{{editar_empresa.telefono}}" required
+                            maxlength="10">
+                    </div>
+                    <div class="division">
+                        <label for="direccion_empresa"><i class="fa-solid fa-location-dot"></i>Dirección<span
+                                class="asterisco">*</span></label>
+                        <input type="text" id="direccion_empresa" name="direccion"
+                            placeholder="Ej. via Daule km 5 1/2 , Guayaquil" value="{{editar_empresa.direccion}}" required>
+                    </div>
+                </div>
+            </div>
+            <div class="contenedor_administrador">
+                <label><i class="fa-solid fa-user icono_administrador"></i>Datos del Administrador</label>
+                <div class="campos_administrador">
+                    <div class="segunda_division">
+                        <label for="nombre_administrador"><i class="fa-solid fa-user"></i>Nombre y Apellido<span
+                                class="asterisco">*</span></label>
+                        <input type="text" id="nombre_administrador" name="administrador" value="{{editar_empresa.administrador}}" placeholder="Ej. Saul Toaza"
+                            required>
+                    </div>
+                    <div class="segunda_division">
+                        <label for="correo_administrador"><i class="fa-solid fa-envelope"></i>Correo del
+                            Administrador<span class="asterisco">*</span></label>
+                        <input type="email" id="correo_administrador" name="correo_admin"
+                            placeholder="admin@empresa.com" value="{{editar_empresa.correo_admin}}" required>
+                    </div>
+                    <div class="segunda_division">
+                        <label for="clave_administrador"><i class="fa-solid fa-lock"></i>Contraseña<span
+                                class="asterisco">*</span></label>
+                        <input type="password" id="clave_administrador" name="clave_admin" minlength="8" value="{{editar_empresa.clave_admin}}" required
+                            placeholder="Minimo 8 caracteres">
+                    </div>
+                    <div class="segunda_division">
+                        <label for="repetir_clave"><i class="fa-solid fa-lock"></i>Confirmar Contraseña<span
+                                class="asterisco">*</span></label>
+                        <input type="password" id="repetir_clave" name="repetir_clave_admin" minlength="8"  value="{{editar_empresa.repetir_clave_admin}}" required
+                            placeholder="Repita su contraseña">
+                    </div>
+                </div>
+                <div class="separador_final">
+                    <span class="separador_inferior"></span>
+                </div>
+                <div class="botones">
+                    <button class="volver"><a href="{% url 'panel' %}"><i class="fa-solid fa-arrow-left izquierda"></i>Volver al
+                            Inicio</a></button>
+                    <button class="registrar" type="submit"><i class="fa-solid fa-user-plus agregar"></i>Editar
+                        Empresa</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+</body>
+
+</html>

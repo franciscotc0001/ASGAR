@@ -117,6 +117,7 @@ body {
     flex-direction: column;
     padding: 25px 12px;
     gap: 10px;
+    height: 450px;
 }
 
 .barra_navegacion a {
@@ -148,13 +149,39 @@ body {
     color: #FFFFFF;
 }
 
+/*boton desplegable*/
+.grupo_empresa {
+    display: flex;
+    flex-direction: column;
+}
+
+.submenu_empresa {
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 4px;
+    height: 50px;
+}
+
+.submenu_empresa a {
+    font-size: 16px;
+}
+
+.submenu_empresa a:hover {
+    background-color: #FF8A00;
+}
+
+.grupo_empresa.abierto .submenu_empresa {
+    display: flex;
+}
+
 /*cuadro de version */
 .versiones {
     display: grid;
     grid-template-columns: 1fr 1fr;
     height: 130px;
     background: linear-gradient(180deg, #062D60 0%, #041F43 100%);
-    margin-top: 300px;
+    margin-top: 130px;
 }
 
 .versiones img {
@@ -507,8 +534,33 @@ body {
     margin-right: 10px;
 }
 
+.barra_tabla {
+    overflow-y: auto;
+    position: relative;
+}
+
+.barra_tabla thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.barra_tabla th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #013372;
+}
+
+.barra_tabla tbody td {
+    position: relative;
+    z-index: 1;
+
+}
+
 table {
     border-collapse: collapse;
+    width: 1275px;
 }
 
 table th {
@@ -541,6 +593,7 @@ table tbody tr:nth-child(odd) {
 .barra_busqueda input {
     width: 96%;
     border: none;
+    outline: none;
 }
 
 .barra_busqueda i {

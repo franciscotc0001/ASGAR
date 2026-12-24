@@ -9,7 +9,6 @@
     <link rel="stylesheet" href="{% static 'aplicacionferri/css/registroempresa.css' %}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
-
 </head>
 
 <body>
@@ -59,7 +58,7 @@
                         <label for="direccion_empresa"><i class="fa-solid fa-location-dot"></i>Dirección<span
                                 class="asterisco">*</span></label>
                         <input type="text" id="direccion_empresa" name="direccion"
-                            placeholder="Ej. via Daule km 5 1/2 , Guayaquil">
+                            placeholder="Ej. via Daule km 5 1/2 , Guayaquil" required>
                     </div>
                 </div>
             </div>
@@ -95,7 +94,7 @@
                     <span class="separador_inferior"></span>
                 </div>
                 <div class="botones">
-                    <button class="volver"><a href="#"><i class="fa-solid fa-arrow-left izquierda"></i>Volver al
+                    <button class="volver"><a href="{% url 'panel' %}"><i class="fa-solid fa-arrow-left izquierda"></i>Volver al
                             Inicio</a></button>
                     <button class="registrar" type="submit"><i class="fa-solid fa-user-plus agregar"></i>Registrar
                         Empresa</button>

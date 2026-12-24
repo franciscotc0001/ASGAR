@@ -35,7 +35,12 @@
     <aside class="barra_lateral">
         <nav class="barra_navegacion">
             <a href="#" class="navegacion_activo"><i class="fa-solid fa-house"></i>Inicio</a>
-            <a href="#" class="navegacion"><i class="fa-solid fa-building-user"></i>Empresa</a>
+            <div class="grupo_empresa">
+                <a href="#" class="navegacion btn_despliegue"><i class="fa-solid fa-building-user"></i>Empresa ▾</a>
+                <div class="submenu_empresa">
+                    <a href="{% url 'registro' %}"><i class="fa-solid fa-circle-plus"></i>Registrar</a>
+                </div>
+            </div>
             <a href="#" class="navegacion"><i class="fa-solid fa-user-group"></i>Usuarios</a>
             <a href="#" class="navegacion"><i class="fa-solid fa-hand"></i>
                 Solicitudes</a>
@@ -98,10 +103,11 @@
     </div>
     <div class="cuadro_tabla">
         <h1><span class="material-symbols-outlined icono_tabla">apartment</span>Empresas registradas recientemente
-            <div class="barra_busqueda">
+            <form method="get" action="{% url 'panel' %}" class="barra_busqueda">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="search" placeholder="Buscar empresa o Ruc">
-            </div>
+                <input type="search" name="buscar" placeholder="Buscar empresa o Ruc">
+            </form>
+
             <div class="cargar_estados">
                 <select name="estados">
                     <option value="#">Todos los estados</option>
@@ -111,53 +117,46 @@
                 </select>
             </div>
         </h1>
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Empresa</th>
-                    <th>Ruc</th>
-                    <th>Correo</th>
-                    <th>Administrador</th>
-                    <th>Fecha de registro</th>
-                    <th>Estado</th>
-                    <th>Acción</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>001</td>
-                    <td>Comercial Lopez</td>
-                    <td>0991234567001</td>
-                    <td>comerlopez@gmail.com</td>
-                    <td>María López</td>
-                    <td>15/12/2026</td>
-                    <td>Activo</td>
-                    <td>
-                        <button class="btn_ver"><a href="#"><i class="fa-solid fa-eye"></i></a></button>
-                        <button class="btn_edicion"><a href="#"><i class="fa-solid fa-pen-to-square"></i></a></button>
-                        <button class="btn_eliminar"><a href="#"><i class="fa-solid fa-trash-can"></i></a></button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>002</td>
-                    <td>Comercial juan</td>
-                    <td>0991231457001</td>
-                    <td>comerjuan@gmail.com</td>
-                    <td>Marcelo López</td>
-                    <td>15/12/2026</td>
-                    <td>Pendiente</td>
-                    <td>
-                        <button class="btn_ver"><a href="#"><i class="fa-solid fa-eye"></i></a></button>
-                        <button class="btn_edicion"><a href="#"><i class="fa-solid fa-pen-to-square"></i></a></button>
-                        <button class="btn_eliminar"><a href="#"><i class="fa-solid fa-trash-can"></i></a></button>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="barra_tabla">
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Empresa</th>
+                        <th>Ruc</th>
+                        <th>Correo</th>
+                        <th>Administrador</th>
+                        <th>Fecha de registro</th>
+                        <th>Estado</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in llenar_tabla %}
+                    <tr>
+                        <td>{{i.id}}</td>
+                        <td>{{i.empresa}}</td>
+                        <td>{{i.ruc}}</td>
+                        <td>{{i.correo}}</td>
+                        <td>{{i.administrador}}</td>
+                        <td>{{i.fecha_creacion}}</td>
+                        <td>Activo</td>
+                        <td>
+                            <button class="btn_ver"><a href="#"><i class="fa-solid fa-eye"></i></a></button>
+                            <button class="btn_edicion"><a href="{% url 'editar' i.id %}"><i
+                                        class="fa-solid fa-pen-to-square"></i></a></button>
+                            <button class="btn_eliminar"><a href="{% url 'eliminar' i.id %}"><i
+                                        class="fa-solid fa-trash-can"></i></a></button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="{% static 'aplicacionferri/css/js/panel.js' %}"></script>
+    <script src="{% static 'aplicacionferri/css/js/submenu.js' %}"></script>
 
 </body>
 
